@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>30-12-25 Task (1-50)</title>
+
+<style>
+body{font-family:Arial;margin:20px}
+.red{color:red}
+.blue{color:blue}
+button:hover{background:#ddd}
+.nav{background:#333;padding:10px}
+.nav a{color:white;margin:10px;text-decoration:none}
+.table,th,td{border:1px solid black;border-collapse:collapse;padding:5px}
+.flex{display:flex;gap:10px}
+.card{border:1px solid #aaa;padding:10px;width:100px}
+.hidden{display:none}
+.sticky{position:sticky;top:0;background:yellow}
+.accordion{cursor:pointer;background:#eee;padding:10px}
+.panel{display:none}
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+ <h1>Task 1</h1>
+<h1>Heading</h1>
+<p id="p1">Paragraph</p>
+<img src="scenic.jpg">
+
+<!-- 2 -->
+ <h1>Task 2</h1>
+<form onsubmit="return false">
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<button>Submit</button>
+</form>
+
+<!-- 3 -->
+ <h1>Task 3</h1>
+<button onclick="alert('Hello')">Alert</button>
+
+<!-- 4 -->
+ <h1>Task 4</h1>
+<button onclick="p1.textContent='Changed Text'">Change Text</button>
+
+<!-- 5 -->
+ <h1>Task 5</h1>
+<p class="red">Red Text</p>
+<p class="blue">Blue Text</p>
+
+<!-- 6 -->
+ <h1>Task 6</h1>
+<button onclick="document.body.style.background='lightblue'">BG Color</button>
+
+<!-- 7 -->
+ <h1>Task 7</h1>
+<div>
+<input placeholder="Username"><br>
+<input type="password" placeholder="Password">
+</div>
+
+<!-- 8 -->
+ <h1>Task 8</h1>
+<p id="date"></p>
+
+<!-- 9 -->
+ <h1>Task 9</h1>
+<button onclick="toggle()">Hide/Show</button>
+
+<!-- 10 -->
+ <h1>Task 10</h1>
+<table class="table">
+<tr><th>Name</th><th>Age</th></tr>
+<tr><td>Aditi</td><td>12</td></tr>
+</table>
+
+<!-- 11 -->
+ <h1>Task 11</h1>
+<input id="empty"><button onclick="checkEmpty()">Check</button>
+
+<!-- 12 -->
+ <h1>Task 12</h1>
+<img id="img" src="flower.jpg">
+<button onclick="img.src='scenic.jpg'">Change Image</button>
+
+<!-- 13 -->
+ <h1>Task 13</h1>
+<input id="showVal"><button onclick="out.textContent=showVal.value">Show</button>
+<p id="out"></p>
+
+<!-- 14 -->
+ <h1>Task 14</h1>
+<button id="btn14" onclick="this.disabled=true">Disable Me</button>
+
+<!-- 15 -->
+ <h1>Task 15</h1>
+<select onchange="selOut.textContent=this.value">
+<option>Apple</option><option>Mango</option>
+</select>
+<p id="selOut"></p>
+
+<!-- 16 hover effect done via CSS -->
+ <h1>Task 16</h1>
+
+<!-- 17 -->
+ <h1>Task 17</h1>
+<button onclick="count--">-</button>
+<span id="count">0</span>
+<button onclick="count++">+</button>
+
+<!-- 18 -->
+ <h1>Task 18</h1>
+<button onclick="p1.style.fontSize='30px'">Big Font</button>
+
+<!-- 19 -->
+ <h1>Task 19</h1>
+<input type="checkbox" onchange="msg.textContent='Checked'">
+<p id="msg"></p>
+
+<!-- 20 -->
+ <h1>Task 20</h1>
+<input type="password" id="pwd">
+<button onclick="pwd.type=pwd.type=='password'?'text':'password'">Show/Hide</button>
+
+<!-- 21 -->
+ <h1>Task 21</h1>
+<div class="nav">
+<a>Home</a><a>About</a><a>Contact</a>
+</div>
+
+<!-- 22 -->
+ <h1>Task 22</h1>
+<script>console.log("Hello Console")</script>
+
+<!-- 23 -->
+ <h1>Task 23</h1>
+<form onsubmit="event.preventDefault();alert('Stopped')">
+<button>Submit</button>
+</form>
+
+<!-- 24 -->
+ <h1>Task 24</h1>
+<textarea oninput="charCount.textContent=this.value.length"></textarea>
+<p id="charCount">0</p>
+
+<!-- 25 -->
+ <h1>Task 25</h1>
+<!-- external JS explanation below -->
+
+<!-- 26 -->
+ <h1>Task 26</h1>
+<input id="v1"><p id="err" style="color:red"></p>
+<button onclick="if(!v1.value)err.textContent='Required'">Validate</button>
+
+<!-- 27 -->
+ <h1>Task 27</h1>
+<div class="flex">
+<div class="card">Box1</div><div class="card">Box2</div>
+</div>
+
+<!-- 28 -->
+ <h1>Task 28</h1>
+<input id="item"><button onclick="add()">Add</button>
+<ul id="list"></ul>
+
+<!-- 29 -->
+ <h1>Task 29</h1>
+<button onclick="pop.style.display='block'">Open</button>
+<div id="pop" class="hidden">Popup <button onclick="pop.style.display='none'">Close</button></div>
+
+<!-- 30 -->
+ <h1>Task 30</h1>
+<img id="slider" src="flower.jpg">
+
+<!-- 31 -->
+ <h1>Task 31</h1>
+<input oninput="filterList(this.value)">
+<ul id="products"><li>Pen</li><li>Book</li></ul>
+
+<!-- 32 -->
+ <h1>Task 32</h1>
+<button onclick="localStorage.setItem('name','Aditi')">Save</button>
+<button onclick="alert(localStorage.getItem('name'))">Get</button>
+
+<!-- 33 -->
+ <h1>Task 33</h1>
+<button onclick="toggleTheme()">Theme</button>
+
+<!-- 34 -->
+ <h1>Task 34</h1>
+<p id="jsonData"></p>
+
+<!-- 35 -->
+ <h1>Task 35</h1>
+<button onclick="clicks++,clickOut.textContent=clicks">Click Me</button>
+<p id="clickOut">0</p>
+
+<!-- 36 -->
+ <h1>Task 36</h1>
+<div class="sticky">Sticky Header</div>
+
+<!-- 37 -->
+ <h1>Task 37</h1>
+<input id="pw" oninput="warn.textContent=pw.value.length<6?'Too short':''">
+<p id="warn"></p>
+
+<!-- 38 -->
+ <h1>Task 38</h1>
+<p id="timer">10</p>
+
+<!-- 39 -->
+ <h1>Task 39</h1>
+<input id="h" placeholder="Height">
+<input id="w" placeholder="Weight">
+<button onclick="bmiOut.textContent=w.value/(h.value*h.value)">BMI</button>
+<p id="bmiOut"></p>
+
+<!-- 40 -->
+ <h1>Task 40</h1>
+<button onclick="tab1.style.display='block';tab2.style.display='none'">Tab1</button>
+<button onclick="tab2.style.display='block';tab1.style.display='none'">Tab2</button>
+<div id="tab1">Content 1</div>
+<div id="tab2" class="hidden">Content 2</div>
+
+
+<!-- 41 -->
+ <h1>Task 41</h1>
+<div class="accordion" onclick="panel.style.display=panel.style.display=='block'?'none':'block'">Accordion</div>
+<div id="panel" class="panel">Hello</div>
+
+<!-- 42 -->
+ <h1>Task 42</h1>
+<input id="lu"><button onclick="localStorage.setItem('u',lu.value)">Login</button>
+
+<!-- 43 -->
+ <h1>Task 43</h1>
+<button onclick="window.scrollTo(0,0)">Top</button>
+
+<!-- 44 -->
+ <h1>Task 44</h1>
+<input id="em"><button onclick="alert(/@/.test(em.value))">Check Email</button>
+
+<!-- 45 -->
+ <h1>Task 45</h1>
+<input type="file" onchange="preview.src=URL.createObjectURL(this.files[0])">
+<img id="preview" width="100">
+
+<!-- 46 -->
+ <h1>Task 46</h1>
+<button onclick="alert(Math.floor(Math.random()*10))">Guess</button>
+
+<!-- 47 -->
+ <h1>Task 47</h1>
+<button onclick="common(this)">A</button>
+<button onclick="common(this)">B</button>
+
+<!-- 48 -->
+ <h1>Task 48</h1>
+<form onsubmit="if(!name.value)return false">Submit</form>
+
+<!-- 49 -->
+ <h1>Task 49</h1>
+<input oninput="filterList(this.value)">
+<ul id="products2"><li>Phone</li><li>Laptop</li></ul>
+
+<!-- 50 -->
+ <h1>Task 50</h1>
+<h2>Landing Page</h2>
+<p>Welcome to our site</p>
+<button onclick="getStarted()">Get Started</button>
+<!--<button>Get Started</button> -->
+
+
+<script>
+/* JS SUPPORT */
+date.textContent=new Date()
+let count=0,clicks=0
+function toggle(){p1.classList.toggle("hidden")}
+function add(){list.innerHTML+=`<li>${item.value}</li>`}
+let imgs=["flower.jpg", "scenic.jpg", "logo.jpg"];
+let i=0;
+setInterval(()=>{slider.src=imgs[i=(i+1)%2]},2000)
+function filterList(v){document.querySelectorAll("li").forEach(li=>li.style.display=li.textContent.includes(v)?"":"none")}
+function toggleTheme(){document.body.style.background=document.body.style.background?"":"black"}
+jsonData.textContent=JSON.stringify({name:"Aditi"})
+function common(btn){alert(btn.textContent)}
+setInterval(()=>timer.textContent--,1000)
+function getStarted() {
+    alert("Welcome! You clicked Get Started");
+  }
+</script>
+
+</body>
+</html>
